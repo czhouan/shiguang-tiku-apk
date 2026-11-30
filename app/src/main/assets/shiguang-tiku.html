@@ -4121,6 +4121,292 @@ kbd {
   }
 }
 
+/* ---------- 智能组卷 ---------- */
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.paper-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.paper-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.paper-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.paper-no {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--accent-deep);
+}
+
+.paper-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.paper-meta {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.paper-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.paper-card-foot .go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.paper-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.paper-toolbar-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.paper-summary .stat-note {
+  max-width: 380px;
+}
+
+/* 试卷纸 */
+.paper-sheet {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(22px, 4vw, 44px);
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.sheet-head {
+  text-align: center;
+  border-bottom: 2px solid var(--line-strong);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+}
+
+.sheet-head h1 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 3vw, 26px);
+  letter-spacing: 0.04em;
+}
+
+.sheet-head p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.sheet-questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.sheet-question {
+  break-inside: avoid;
+}
+
+.sheet-stem {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.sheet-no {
+  font-weight: 700;
+  margin-right: 6px;
+  color: var(--accent-deep);
+}
+
+.sheet-type {
+  font-size: 10.5px;
+  color: var(--faint);
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.sheet-option {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  padding-left: 26px;
+}
+
+.sheet-option b {
+  color: var(--ink);
+}
+
+.sheet-blank {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 4px 0 0 26px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.sheet-blank i {
+  display: inline-block;
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+  margin-bottom: 4px;
+}
+
+.sheet-blank.is-tall {
+  min-height: 72px;
+}
+
+.sheet-answers {
+  margin-top: 28px;
+  border-top: 2px solid var(--line-strong);
+  padding-top: 18px;
+  break-inside: avoid;
+}
+
+.sheet-answers h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 15px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sheet-answers h2 span {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--faint);
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px 14px;
+}
+
+.answer-cell {
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+
+.answer-cell b {
+  color: var(--accent-deep);
+  margin-right: 4px;
+}
+
+.sheet-explains {
+  margin-top: 18px;
+}
+
+.sheet-explains h3 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.sheet-explain {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.sheet-explain b {
+  color: var(--accent-deep);
+  margin-right: 6px;
+}
+
+.sheet-explain span {
+  display: block;
+  color: var(--muted);
+}
+
+/* 打印 */
+@media print {
+  .sidebar,
+  .mobile-bar,
+  .paper-toolbar,
+  .toast-root,
+  .import-dock,
+  .drop-veil,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell {
+    display: block !important;
+  }
+
+  .app-main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .paper-sheet {
+    border: none;
+    box-shadow: none;
+    max-width: none;
+    padding: 0;
+  }
+
+  .sheet-questions {
+    gap: 12px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4297,7 +4583,7 @@ kbd {
         <button class="theme-toggle" type="button" data-action="toggle-theme">
           <span class="theme-toggle-track"><i></i></span><span class="theme-label">深色模式</span><svg class="icon theme-icon"><use href="#i-sun"></use></svg>
         </button>
-        <span class="version">拾光题库 v1.0 · 离线可用</span>
+        <span class="version">拾光题库 v1.1 · 离线可用</span>
       </div>
     </aside>
 
@@ -4415,7 +4701,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   "use strict";
 
   const DB_NAME = "shiguang-quiz";
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   let dbPromise = null;
 
   function openDB() {
@@ -4441,6 +4727,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
           const store = db.createObjectStore("questions", { keyPath: "id" });
           store.createIndex("bankId", "bankId", { unique: false });
           store.createIndex("order", "order", { unique: false });
+        }
+        if (!db.objectStoreNames.contains("papers")) {
+          const papers = db.createObjectStore("papers", { keyPath: "id" });
+          papers.createIndex("bankId", "bankId", { unique: false });
         }
       };
       request.onsuccess = () => {
@@ -4496,12 +4786,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   async function deleteBank(id) {
     const db = await openDB();
-    const tx = db.transaction(["banks", "questions"], "readwrite");
+    const tx = db.transaction(["banks", "questions", "papers"], "readwrite");
     tx.objectStore("banks").delete(id);
     const index = tx.objectStore("questions").index("bankId");
     const cursorRequest = index.openCursor(IDBKeyRange.only(id));
     cursorRequest.onsuccess = () => {
       const cursor = cursorRequest.result;
+      if (cursor) {
+        cursor.delete();
+        cursor.continue();
+      }
+    };
+    const paperIndex = tx.objectStore("papers").index("bankId");
+    const paperCursor = paperIndex.openCursor(IDBKeyRange.only(id));
+    paperCursor.onsuccess = () => {
+      const cursor = paperCursor.result;
       if (cursor) {
         cursor.delete();
         cursor.continue();
@@ -4586,9 +4885,63 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   async function clearAll() {
     const db = await openDB();
-    const tx = db.transaction(["banks", "questions"], "readwrite");
+    const tx = db.transaction(["banks", "questions", "papers"], "readwrite");
     tx.objectStore("banks").clear();
     tx.objectStore("questions").clear();
+    tx.objectStore("papers").clear();
+    await txDone(tx);
+  }
+
+  /* ---------- papers（组卷） ---------- */
+  async function getPapers(bankId) {
+    const db = await openDB();
+    const tx = db.transaction("papers", "readonly");
+    const papers = await requestResult(tx.objectStore("papers").index("bankId").getAll(bankId));
+    return papers.sort((a, b) => (a.no || 0) - (b.no || 0));
+  }
+
+  async function getPaper(id) {
+    const db = await openDB();
+    const tx = db.transaction("papers", "readonly");
+    return requestResult(tx.objectStore("papers").get(id));
+  }
+
+  async function putPaper(paper) {
+    const db = await openDB();
+    const tx = db.transaction("papers", "readwrite");
+    tx.objectStore("papers").put(paper);
+    await txDone(tx);
+    return paper;
+  }
+
+  async function putPapers(papers) {
+    if (!papers.length) return;
+    const db = await openDB();
+    const tx = db.transaction("papers", "readwrite");
+    const store = tx.objectStore("papers");
+    papers.forEach((paper) => store.put(paper));
+    await txDone(tx);
+  }
+
+  async function deletePaper(id) {
+    const db = await openDB();
+    const tx = db.transaction("papers", "readwrite");
+    tx.objectStore("papers").delete(id);
+    await txDone(tx);
+  }
+
+  async function deletePapersByBank(bankId) {
+    const db = await openDB();
+    const tx = db.transaction("papers", "readwrite");
+    const index = tx.objectStore("papers").index("bankId");
+    const cursorRequest = index.openCursor(IDBKeyRange.only(bankId));
+    cursorRequest.onsuccess = () => {
+      const cursor = cursorRequest.result;
+      if (cursor) {
+        cursor.delete();
+        cursor.continue();
+      }
+    };
     await txDone(tx);
   }
 
@@ -4608,6 +4961,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     deleteQuestions,
     countQuestions,
     clearAll,
+    getPapers,
+    getPaper,
+    putPaper,
+    putPapers,
+    deletePaper,
+    deletePapersByBank,
   };
 })();
 
@@ -5751,6 +6110,8 @@ D. 可触发性
     dockTimer: null,
     reviewKind: null,
     reviewQuestions: [],
+    papersPage: null,
+    paperDetail: null,
   };
 
   /* ---------- tiny helpers ---------- */
@@ -6182,6 +6543,12 @@ D. 可触发性
       if (hash.startsWith("#/bank/")) {
         const id = decodeURIComponent(hash.slice("#/bank/".length));
         await loadBank(id);
+      } else if (hash.startsWith("#/papers/")) {
+        const id = decodeURIComponent(hash.slice("#/papers/".length));
+        await loadPapers(id);
+      } else if (hash.startsWith("#/paper/")) {
+        const id = decodeURIComponent(hash.slice("#/paper/".length));
+        await loadPaperDetail(id);
       } else if (hash === "#/review/wrong") {
         await loadReview("wrong");
       } else if (hash === "#/review/favorite") {
@@ -6465,6 +6832,7 @@ D. 可触发性
           </div>
           <div class="bank-actions">
             <button class="btn btn-ghost" type="button" data-action="import-append">${icon("upload")} 追加资料</button>
+            <button class="btn btn-ghost" type="button" data-action="open-papers" data-id="${esc(bank.id)}" ${state.currentQuestions.length >= 2 ? "" : "disabled"}>${icon("file")} 智能组卷</button>
             <button class="btn btn-primary" type="button" data-action="start-practice" ${state.currentQuestions.length ? "" : "disabled"}>${icon("play")} 开始刷题</button>
             <button class="icon-btn" type="button" data-action="bank-menu" data-id="${esc(bank.id)}" aria-label="更多题库操作">${icon("more")}</button>
           </div>
@@ -7752,6 +8120,370 @@ D. 可触发性
     }, 420);
   }
 
+  /* ---------- 智能组卷 ---------- */
+  const PAPER_SIZE = 30;
+  const PAPER_BATCH = 10;
+
+  function ensurePaperState(bank) {
+    if (!bank.paperState || !Array.isArray(bank.paperState.deck)) {
+      bank.paperState = { deck: [], pos: 0, nextNo: 1 };
+    }
+    if (!Number.isFinite(bank.paperState.pos)) bank.paperState.pos = 0;
+    if (!Number.isFinite(bank.paperState.nextNo)) bank.paperState.nextNo = 1;
+    return bank.paperState;
+  }
+
+  function pad3(value) {
+    return String(value).padStart(3, "0");
+  }
+
+  /**
+   * 规划一批卷子的实例序列（题目 id 数组，长度 = 10 × 每套题量）。
+   * - 题量 ≤ 300：每题至少出现一次（覆盖全部题目），余量随机补齐；
+   * - 题量 > 300：从题库轮转指针顺序取 300 个，多批之后自然覆盖全部题目。
+   * 同时返回每套题量与轮转剩余信息。
+   */
+  function planBatch(questions, paperState) {
+    const n = questions.length;
+    if (!n) return null;
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const perPaper = Math.min(PAPER_SIZE, n);
+    const slots = PAPER_BATCH * perPaper;
+
+    if (n <= slots) {
+      const base = Math.floor(slots / n);
+      const extra = slots % n;
+      const order = shuffle(questions.map((question) => question.id));
+      const counts = new Map();
+      order.forEach((id, index) => counts.set(id, base + (index < extra ? 1 : 0)));
+      const instances = [];
+      order.forEach((id) => {
+        for (let i = 0; i < counts.get(id); i += 1) instances.push(id);
+      });
+      return { instances: shuffle(instances), perPaper, coveredCount: n, rotateLeft: -1 };
+    }
+
+    let deck = paperState.deck.filter((id) => byId.has(id));
+    if (deck.length !== paperState.deck.length || deck.length !== n) {
+      deck = shuffle(questions.map((question) => question.id));
+      paperState.deck = deck;
+      paperState.pos = 0;
+    }
+    let pos = paperState.pos;
+    if (pos >= deck.length) {
+      deck = shuffle(questions.map((question) => question.id));
+      paperState.deck = deck;
+      pos = 0;
+    }
+    const drawn = [];
+    while (drawn.length < slots) {
+      if (pos >= deck.length) {
+        deck = shuffle(questions.map((question) => question.id));
+        paperState.deck = deck;
+        pos = 0;
+      }
+      drawn.push(deck[pos]);
+      pos += 1;
+    }
+    paperState.pos = pos;
+    return { instances: drawn, perPaper, coveredCount: new Set(drawn).size, rotateLeft: deck.length - pos };
+  }
+
+  /** 把实例序列切成 10 套，并修复同一套内的重复题（与别的套交换）。 */
+  function dealPapers(sequence, perPaper, paperCount) {
+    const papers = [];
+    for (let i = 0; i < paperCount; i += 1) {
+      papers.push(sequence.slice(i * perPaper, (i + 1) * perPaper).slice());
+    }
+    for (let p = 0; p < paperCount; p += 1) {
+      const seen = new Set();
+      for (let i = 0; i < papers[p].length; i += 1) {
+        const id = papers[p][i];
+        if (!seen.has(id)) {
+          seen.add(id);
+          continue;
+        }
+        let swapped = false;
+        for (let q = 0; q < paperCount && !swapped; q += 1) {
+          if (q === p || papers[q].includes(id)) continue;
+          for (let j = 0; j < papers[q].length; j += 1) {
+            const candidate = papers[q][j];
+            if (!seen.has(candidate)) {
+              papers[p][i] = candidate;
+              papers[q][j] = id;
+              seen.add(candidate);
+              swapped = true;
+              break;
+            }
+          }
+        }
+        if (!swapped) throw new Error("组卷失败：题量太少，无法保证卷内不重复");
+      }
+    }
+    papers.forEach((paper) => {
+      if (new Set(paper).size !== perPaper) throw new Error("组卷失败：卷内出现重复题");
+    });
+    return papers;
+  }
+
+  async function generatePapersBatch() {
+    const page = state.papersPage;
+    if (!page) return;
+    const { bank } = page;
+    if (page.questions.length < 2) {
+      toast("题库里至少要有 2 道题才能组卷", "error");
+      return;
+    }
+    const paperState = ensurePaperState(bank);
+    const plan = planBatch(page.questions, paperState);
+    let papers;
+    try {
+      papers = dealPapers(plan.instances, plan.perPaper, PAPER_BATCH);
+    } catch (err) {
+      toast(err.message, "error", 5000);
+      return;
+    }
+    const startNo = paperState.nextNo;
+    const batch = Math.floor((startNo - 1) / PAPER_BATCH) + 1;
+    const now = Date.now();
+    const records = papers.map((ids, index) => ({
+      id: uid(),
+      bankId: bank.id,
+      no: startNo + index,
+      batch,
+      perPaper: plan.perPaper,
+      questionIds: ids,
+      createdAt: now,
+    }));
+    paperState.nextNo = startNo + PAPER_BATCH;
+    bank.updatedAt = now;
+    try {
+      await DB.putBank(bank);
+      await DB.putPapers(records);
+    } catch (err) {
+      toast("保存卷子失败：" + err.message, "error", 5000);
+      return;
+    }
+    page.papers = await DB.getPapers(bank.id);
+    if (state.currentBank && state.currentBank.id === bank.id) state.currentBank = bank;
+    renderPapersView();
+    const covered = plan.coveredCount;
+    toast(
+      `已生成第 ${pad3(startNo)}–${pad3(startNo + PAPER_BATCH - 1)} 套，共 ${PAPER_BATCH} 套 · 本批覆盖 ${covered} 题`,
+      "success",
+      4200
+    );
+  }
+
+  async function clearPapers() {
+    const page = state.papersPage;
+    if (!page || !page.papers.length) return;
+    const ok = await confirmDialog({
+      title: "清空全部卷子？",
+      message: `「${page.bank.title}」已生成的 ${page.papers.length} 套卷子会全部删除，卷号从第 001 套重新开始。题库本身不受影响。`,
+      confirmText: "清空卷子",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await DB.deletePapersByBank(page.bank.id);
+      delete page.bank.paperState;
+      await DB.putBank(page.bank);
+      if (state.currentBank && state.currentBank.id === page.bank.id) state.currentBank = page.bank;
+      page.papers = [];
+      renderPapersView();
+      toast("卷子已清空", "success");
+    } catch (err) {
+      toast("清空失败：" + err.message, "error");
+    }
+  }
+
+  async function deletePaper(paperId) {
+    const paper = await DB.getPaper(paperId);
+    if (!paper) {
+      toast("这张卷子不存在了", "error");
+      return;
+    }
+    const ok = await confirmDialog({
+      title: `删除第 ${pad3(paper.no)} 套？`,
+      message: "这张卷子会删除，其余卷子不受影响。",
+      confirmText: "删除卷子",
+      danger: true,
+    });
+    if (!ok) return;
+    try {
+      await DB.deletePaper(paperId);
+      location.hash = "#/papers/" + encodeURIComponent(paper.bankId);
+      toast("卷子已删除");
+    } catch (err) {
+      toast("删除失败：" + err.message, "error");
+    }
+  }
+
+  async function loadPapers(bankId) {
+    const [bank, questions, papers] = await Promise.all([
+      DB.getBank(bankId),
+      DB.getQuestions(bankId),
+      DB.getPapers(bankId),
+    ]);
+    if (!bank) {
+      toast("这个题库已经不存在了", "error");
+      location.hash = "#/";
+      return;
+    }
+    state.papersPage = { bank, questions, papers };
+    state.currentBank = bank;
+    state.reviewKind = null;
+    document.title = "智能组卷 · " + (bank.title || "题库") + " · 拾光题库";
+    renderPapersView();
+    updateChrome();
+    updateStorage();
+  }
+
+  function paperCard(paper) {
+    const covered = paper.perPaper || PAPER_SIZE;
+    return `
+      <div class="paper-card" data-action="open-paper" data-id="${esc(paper.id)}" role="link" tabindex="0">
+        <div class="paper-card-top">
+          <span class="paper-no">第 ${pad3(paper.no)} 套</span>
+          <span class="paper-date">${formatShort(paper.createdAt)}</span>
+        </div>
+        <p class="paper-meta">${covered} 道题 · 卷内不重复 · 批次 ${paper.batch || "?"}</p>
+        <div class="paper-card-foot"><span>查看 / 打印</span><span class="go">${icon("arrow-right")}</span></div>
+      </div>`;
+  }
+
+  function renderPapersView() {
+    const page = state.papersPage;
+    const view = $("#view");
+    if (!page || !view) return;
+    const { bank, questions, papers } = page;
+    const perPaper = Math.min(PAPER_SIZE, questions.length);
+    const totalSlots = papers.reduce((sum, paper) => sum + (paper.questionIds?.length || 0), 0);
+    const rotated = questions.length > PAPER_BATCH * Math.min(PAPER_SIZE, questions.length);
+    const nextNo = ensurePaperState(bank).nextNo;
+    const nextBatch = Math.floor((nextNo - 1) / PAPER_BATCH) + 1;
+
+    view.innerHTML = `
+      <section class="page papers-page">
+        <a class="back-link" href="#/bank/${esc(encodeURIComponent(bank.id))}">${icon("arrow-left")} 返回题库</a>
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">PAPER GENERATOR · ${formatShort(bank.createdAt)}</p>
+            <h1>智能组卷</h1>
+            <p class="lede">每套 ${perPaper} 道题、卷内不重复；每批 ${PAPER_BATCH} 套，一批覆盖题库全部题目。生成后可查看、打印、复盘。</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-ghost" type="button" data-action="clear-papers" ${papers.length ? "" : "disabled"}>${icon("trash")} 清空卷子</button>
+            <button class="btn btn-primary" type="button" data-action="generate-papers" ${questions.length >= 2 ? "" : "disabled"}>${icon("spark")} ${papers.length ? "继续生成 10 套" : "生成 10 套卷子"}</button>
+          </div>
+        </header>
+
+        <section class="stat-row paper-summary">
+          <div class="stat"><b>${String(papers.length).padStart(2, "0")}</b><span>已生成卷子</span></div>
+          <div class="stat"><b>${String(questions.length).padStart(2, "0")}</b><span>题库题目</span></div>
+          <div class="stat"><b>${perPaper}</b><span>每套题量</span></div>
+          <div class="stat"><b>${nextBatch}</b><span>下一批卷号</span></div>
+          <div class="stat-note">${icon(rotated ? "refresh" : "check-circle")}<span>${
+            rotated
+              ? `题库超过 ${PAPER_BATCH * perPaper} 题，一批装不下全部题目，已开启轮转：多批之后即可覆盖所有题目。`
+              : `每批 ${PAPER_BATCH} 套都会覆盖题库全部 ${questions.length} 道题（题少的套卷会重复出现部分题，卷内不会重复）。`
+          }</span></div>
+        </section>
+
+        ${
+          papers.length
+            ? `<div class="section-head"><h2>卷子列表</h2><span class="section-meta">${papers.length} 套 · 共 ${totalSlots} 道次</span></div>
+        <div class="paper-grid">${papers.map(paperCard).join("")}</div>`
+            : `<div class="review-empty">
+          <div class="q-empty-icon">${icon("file")}</div>
+          <h2>还没有卷子</h2>
+          <p>点右上角「生成 10 套卷子」，系统会自动抽题组卷：每套 ${perPaper} 道题互不重复，同一批 10 套合起来覆盖题库全部题目。</p>
+        </div>`
+        }
+      </section>`;
+  }
+
+  async function loadPaperDetail(paperId) {
+    const paper = await DB.getPaper(paperId);
+    if (!paper) {
+      toast("这张卷子不存在了", "error");
+      location.hash = "#/";
+      return;
+    }
+    const [bank, questions] = await Promise.all([DB.getBank(paper.bankId), DB.getQuestions(paper.bankId)]);
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const items = paper.questionIds.map((id) => byId.get(id)).filter(Boolean);
+    const missing = paper.questionIds.length - items.length;
+    state.paperDetail = { paper, bank, items, missing };
+    document.title = `第 ${pad3(paper.no)} 套 · ${bank.title || "题库"} · 拾光题库`;
+    renderPaperDetail();
+    updateChrome();
+    updateStorage();
+  }
+
+  function sheetQuestionRow(question, index) {
+    const options = (question.options || [])
+      .map((option) => `<div class="sheet-option"><b>${esc(option.key)}</b>．${esc(option.text)}</div>`)
+      .join("");
+    const blank =
+      question.type === "fill"
+        ? '<div class="sheet-blank"><span class="sheet-blank-label">答：</span><i></i></div>'
+        : question.type === "short"
+          ? '<div class="sheet-blank is-tall"><span class="sheet-blank-label">答：</span><i></i></div>'
+          : "";
+    return `
+      <li class="sheet-question">
+        <div class="sheet-stem"><span class="sheet-no">${index + 1}.</span>${esc(question.stem)}<span class="sheet-type">〔${typeLabel(question.type, true)}〕</span></div>
+        ${options}
+        ${blank}
+      </li>`;
+  }
+
+  function renderPaperDetail() {
+    const detail = state.paperDetail;
+    const view = $("#view");
+    if (!detail || !view) return;
+    const { paper, bank, items, missing } = detail;
+    const answerRows = items
+      .map(
+        (question, index) =>
+          `<span class="answer-cell"><b>${index + 1}.</b> ${esc(answerText(question))}</span>`
+      )
+      .join("");
+    const explanations = items
+      .filter((question) => question.explanation)
+      .map(
+        (question, index) =>
+          `<div class="sheet-explain"><b>第 ${index + 1} 题</b> ${esc(answerText(question))}<span>${esc(question.explanation)}</span></div>`
+      )
+      .join("");
+
+    view.innerHTML = `
+      <section class="page paper-page">
+        <div class="paper-toolbar no-print">
+          <a class="back-link" href="#/papers/${esc(encodeURIComponent(bank.id))}">${icon("arrow-left")} 返回卷子列表</a>
+          <div class="paper-toolbar-actions">
+            <button class="btn btn-ghost" type="button" data-action="delete-paper" data-id="${esc(paper.id)}">${icon("trash")} 删除此卷</button>
+            <button class="btn btn-primary" type="button" data-action="print-paper">${icon("file")} 打印 / 存 PDF</button>
+          </div>
+        </div>
+        ${missing ? `<div class="warning-list no-print" style="margin-bottom:14px"><span>题库中有 ${missing} 道题在组卷后被删除，本卷显示的是剩余题目。</span></div>` : ""}
+        <article class="paper-sheet">
+          <header class="sheet-head">
+            <h1>${esc(bank.title || "题库")} · 第 ${pad3(paper.no)} 套</h1>
+            <p>${formatDate(paper.createdAt)} · 共 ${items.length} 题 · 卷内不重复 · 拾光题库自动组卷</p>
+          </header>
+          <ol class="sheet-questions">${items.map(sheetQuestionRow).join("")}</ol>
+          <section class="sheet-answers">
+            <h2>参考答案<span>复盘用，打印时会在卷末</span></h2>
+            <div class="answer-grid">${answerRows}</div>
+            ${explanations ? `<div class="sheet-explains"><h3>解析</h3>${explanations}</div>` : ""}
+          </section>
+        </article>
+      </section>`;
+  }
+
   /* ---------- demo / help ---------- */
   async function loadDemo() {
     const existing = state.banks.find((bank) => bank.title === window.QuizDemo.title);
@@ -8004,6 +8736,25 @@ D. 可触发性
         break;
       case "open-bank":
         if (id) location.hash = "#/bank/" + encodeURIComponent(id);
+        break;
+      case "open-papers":
+        if (id) location.hash = "#/papers/" + encodeURIComponent(id);
+        break;
+      case "generate-papers":
+        generatePapersBatch();
+        break;
+      case "open-paper":
+        if (id) location.hash = "#/paper/" + encodeURIComponent(id);
+        break;
+      case "delete-paper":
+        event.stopPropagation();
+        deletePaper(id);
+        break;
+      case "clear-papers":
+        clearPapers();
+        break;
+      case "print-paper":
+        window.print();
         break;
       case "bank-menu":
         event.stopPropagation();
