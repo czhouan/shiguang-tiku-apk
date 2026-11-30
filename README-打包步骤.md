@@ -1,0 +1,62 @@
+# 拾光题库 · 安卓壳工程（云端打包说明）v1.0.0
+
+本目录是一个**完整可构建的安卓工程**：极简 WebView 壳，内嵌 `shiguang-tiku.html`（即拾光题库单文件版）。
+手机端不需要装任何开发环境——构建完全在 GitHub Actions 云端完成，本地只需会 push 代码。
+
+## 它做了什么
+
+- WebView 通过安全上下文（`appassets.androidplatform.net`）加载内嵌页面，
+  **IndexedDB / localStorage 在安全上下文下可靠可用**——题库和刷题记录（错题、收藏）都能正常存；
+- 导入资料（TXT / Word / PDF / Excel / CSV / JSON）走 `<input type=file>` → 系统文件选择器；
+- **导出/下载**：注入脚本拦截页面里的 blob: 下载链接，通过 JS 桥把内容写入
+  手机公共「下载」目录（MediaStore，Android 10+，无需存储权限）；
+- **不申请 INTERNET 权限**——任何数据不出手机（应用商店权限审查也干净）；
+- **不需要相机权限**——刷题用不上；
+- 每次打开会短暂弹出 `拾光题库 v1.0.0 (1)` 版本提示，一眼确认在用哪个版本。
+
+## 打包步骤（约 10 分钟）
+
+1. **新建 GitHub 仓库**（可设 Private）：登录 github.com → 右上角 + → New repository →
+   名字如 `shiguang-tiku-apk` → 不要初始化 README → Create。
+
+2. **推送本目录**（在本目录下执行；git 已装好）：
+
+   ```
+   git init -b main
+   git add -A
+   git commit -m "ShiGuang TiKu shell v1.0.0"
+   git remote add origin https://github.com/<你的用户名>/shiguang-tiku-apk.git
+   git push -u origin main
+   ```
+
+   首次 push 会弹浏览器要求登录 GitHub 授权（一次即可）。
+   不想用命令行也可以：把整个目录压成 zip，在 GitHub 网页仓库页选
+   "uploading an existing file" 拖上去（zip 需先解压拖入文件；保持目录结构，注意
+   `.github/workflows/` 这种以点开头的目录不能漏）。
+
+3. **拿 APK**：仓库页 → Actions → 等约 5 分钟 → 点进最新一次运行 →
+   Artifacts → 下载 `shiguang-tiku-debug-apk`（zip，内含 apk）。
+
+4. **装到手机**：传 apk 到手机（数据线/微信文件传输助手均可）→ 安装
+   （需允许"安装未知应用"）→ 打开 → 点「看看示例」先体验一遍导入刷题流程。
+
+## 每次更新页面后重新打包（升版本）
+
+1. 本地重新生成单文件版 `拾光题库.html`，覆盖仓库里的
+   `app/src/main/assets/shiguang-tiku.html`（注意保持 ASCII 文件名）；
+2. **同步升版本号**：改 `app/build.gradle` 里的 `versionCode`（+1，必须单调递增）
+   和 `versionName`（如 `1.0.1`）；改 `MainActivity.java` 里的版本 Toast 文案；
+   三处保持一致；
+3. push → Actions 自动重新出 APK；也可以打 `v1.0.1` tag 让 APK 挂到 GitHub Releases。
+
+## 正式版（可选）
+
+- push 一个 `v1.0.0` 之类的 tag，Actions 会自动把 APK 挂到 GitHub Releases；
+- 目前用 debug 签名直接侧载，够自用；要发给别人再考虑正式签名。
+
+## 已知边界
+
+- minSdk 29（Android 10+）：导出走 MediaStore.Downloads；
+- 图标暂用系统默认图标，未做品牌图；
+- 页面底部如有指向 github.com 等外链，点击无响应（应用未申请联网权限，属预期行为）；
+- 少数使用了未内嵌字体的特殊 PDF 可能解析失败——与浏览器版 file:// 下的表现一致。
