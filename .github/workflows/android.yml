@@ -6,31 +6,46 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+# 发布 Release 需要写权限；默认 GITHUB_TOKEN 只读会导致
+# "Resource not accessible by integration" 错误
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 
+      - name: Rename APK with version
+        run: |
+          VERSION=$(grep -oP "versionName '\K[^']+" app/build.gradle)
+          cp app/build/outputs/apk/debug/app-debug.apk "shiguang-tiku-v${VERSION}-debug.apk"
+          ls -la shiguang-tiku-v*-debug.apk
+
       - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shiguang-tiku-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: shiguang-tiku-v*-debug.apk
           if-no-files-found: error
 
       - name: Attach APK to GitHub Release (only on tag push)
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: app/build/outputs/apk/debug/*.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" shiguang-tiku-v*-debug.apk \
+            --title "$TAG" \
+            --notes "拾光题库 ${TAG} 安卓版（debug 签名，可直接侧载安装）。覆盖安装不会丢失题库和练习记录。"
