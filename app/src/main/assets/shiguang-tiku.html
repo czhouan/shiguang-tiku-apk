@@ -4407,6 +4407,385 @@ kbd {
   }
 }
 
+/* ---------- 组卷配置 ---------- */
+.paper-config {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 12px;
+}
+
+.config-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.config-label {
+  width: 68px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.config-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.config-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.config-chip em {
+  font-style: normal;
+  font-size: 10.5px;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.config-chip:hover {
+  border-color: var(--accent);
+}
+
+.config-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.config-chip.is-active em {
+  color: color-mix(in srgb, var(--accent-ink) 75%, transparent);
+}
+
+.config-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.config-custom .input {
+  width: 76px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.config-hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.config-hint .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--accent);
+}
+
+.config-hint.is-warn {
+  color: var(--red);
+}
+
+.config-hint.is-warn .icon {
+  color: var(--red);
+}
+
+/* ---------- 错因标签（答题反馈） ---------- */
+.q-badge.reason {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.q-badge.weak {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.reason-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.reason-label {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.reason-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.reason-chip:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.reason-chip.is-active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* ---------- 错题分析 ---------- */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.analysis-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.analysis-card .section-head {
+  margin-bottom: 12px;
+}
+
+.type-table {
+  display: grid;
+  gap: 8px;
+}
+
+.type-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 52px 96px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.type-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.type-bar {
+  height: 10px;
+  background: var(--surface-sunken);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.type-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.type-acc {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+
+.type-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.reason-bars {
+  display: grid;
+  gap: 10px;
+}
+
+.reason-bar-row {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 32px 40px;
+  align-items: center;
+  gap: 10px;
+}
+
+.reason-bar-label {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.reason-bar {
+  height: 10px;
+  background: var(--surface-sunken);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.reason-bar i {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+  border-radius: 999px;
+}
+
+.reason-bar-row b {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: right;
+  color: var(--ink);
+}
+
+.reason-bar-row small {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+.analysis-hint {
+  margin: 14px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.analysis-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.top-list {
+  display: grid;
+  gap: 6px;
+}
+
+.top-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.top-row:hover {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.top-rank {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--amber);
+  text-align: center;
+}
+
+.top-body {
+  min-width: 0;
+}
+
+.top-body .q-stem {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.top-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--red);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.top-count span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.review-empty.is-small {
+  margin: 0;
+  padding: 18px 0 8px;
+}
+
+.review-empty.is-small h3 {
+  font-size: 14px;
+}
+
+.review-empty.is-small p {
+  font-size: 12px;
+  max-width: 420px;
+}
+
+@media (max-width: 980px) {
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .type-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "name acc meta"
+      "bar bar bar"
+      "btn btn btn";
+    row-gap: 6px;
+  }
+
+  .type-row .type-name { grid-area: name; }
+  .type-row .type-bar { grid-area: bar; }
+  .type-row .type-acc { grid-area: acc; }
+  .type-row .type-meta { grid-area: meta; }
+  .type-row .btn { grid-area: btn; justify-self: end; }
+}
+
 </style>
 </head>
 <body>
@@ -4561,6 +4940,9 @@ kbd {
         <a class="nav-item" href="#/review/favorite" data-nav="favorite">
           <svg class="icon"><use href="#i-star"></use></svg><span>收藏夹</span><em id="nav-fav-count">0</em>
         </a>
+        <a class="nav-item" href="#/analysis" data-nav="analysis">
+          <svg class="icon"><use href="#i-chart"></use></svg><span>错题分析</span>
+        </a>
         <button class="nav-item" type="button" data-action="help">
           <svg class="icon"><use href="#i-info"></use></svg><span>使用说明</span>
         </button>
@@ -4583,7 +4965,7 @@ kbd {
         <button class="theme-toggle" type="button" data-action="toggle-theme">
           <span class="theme-toggle-track"><i></i></span><span class="theme-label">深色模式</span><svg class="icon theme-icon"><use href="#i-sun"></use></svg>
         </button>
-        <span class="version">拾光题库 v1.1 · 离线可用</span>
+        <span class="version">拾光题库 v1.2 · 离线可用</span>
       </div>
     </aside>
 
@@ -4595,6 +4977,7 @@ kbd {
         </a>
         <div class="mobile-actions">
           <a class="icon-btn" href="#/review/wrong" aria-label="错题本"><svg class="icon"><use href="#i-wrong"></use></svg></a>
+          <a class="icon-btn" href="#/analysis" aria-label="错题分析"><svg class="icon"><use href="#i-chart"></use></svg></a>
           <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="切换深浅色"><svg class="icon"><use href="#i-sun"></use></svg></button>
           <button class="icon-btn" type="button" data-action="help" aria-label="使用说明"><svg class="icon"><use href="#i-info"></use></svg></button>
         </div>
@@ -6083,6 +6466,9 @@ D. 可触发性
   const TYPE_LABEL = { single: "单选题", multiple: "多选题", judge: "判断题", fill: "填空题", short: "简答题" };
   const TYPE_SHORT = { single: "单选", multiple: "多选", judge: "判断", fill: "填空", short: "简答" };
   const MODE_LABEL = { sequence: "顺序练习", random: "随机练习", wrong: "错题重练", favorite: "收藏练习" };
+  const QUESTION_TYPES = ["single", "multiple", "judge", "fill", "short"];
+  const WRONG_REASONS = { blind: "知识盲区", confused: "概念混淆", misread: "审题失误", careless: "粗心大意", memory: "记忆模糊" };
+  const PAPER_SCOPES = { all: "全部题目", wrong: "只出错题", favorite: "只出收藏" };
 
   const state = {
     banks: [],
@@ -6112,6 +6498,7 @@ D. 可触发性
     reviewQuestions: [],
     papersPage: null,
     paperDetail: null,
+    analysisBankId: "",
   };
 
   /* ---------- tiny helpers ---------- */
@@ -6553,6 +6940,8 @@ D. 可触发性
         await loadReview("wrong");
       } else if (hash === "#/review/favorite") {
         await loadReview("favorite");
+      } else if (hash === "#/analysis") {
+        await loadAnalysis();
       } else {
         await loadDashboard();
       }
@@ -6640,7 +7029,7 @@ D. 可触发性
     if (navBank) navBank.textContent = String(state.banks.length);
     if (navWrong) navWrong.textContent = String(wrong);
     if (navFav) navFav.textContent = String(favorite);
-    const navSection = state.reviewKind === "wrong" ? "wrong" : state.reviewKind === "favorite" ? "favorite" : "library";
+    const navSection = state.reviewKind === "wrong" ? "wrong" : state.reviewKind === "favorite" ? "favorite" : state.route === "#/analysis" ? "analysis" : "library";
     $$("[data-nav]").forEach((item) => item.classList.toggle("is-active", item.dataset.nav === navSection));
   }
 
@@ -6938,6 +7327,7 @@ D. 可触发性
             ${bank ? `<span class="review-bank-label">${esc(bank.title)}</span>` : ""}
             ${stats.attempts ? `<span class="q-badge stat">练 ${stats.attempts}</span>` : ""}
             ${isWrong(question) ? `<span class="q-badge stat">错 ${stats.wrong}</span>` : ""}
+            ${stats.lastReason && WRONG_REASONS[stats.lastReason] ? `<span class="q-badge reason">${WRONG_REASONS[stats.lastReason]}</span>` : ""}
           </div>
           <div class="q-stem">${esc(question.stem)}</div>
         </div>
@@ -7587,10 +7977,49 @@ D. 可触发性
           <span class="feedback-icon">${icon(correct ? "check" : "close")}</span>
           <div><strong>${correct ? "回答正确" : "回答错误"}</strong><small>${correct ? "这道题已经记录" : "已加入错题本，之后可以重练"}</small></div>
         </div>
-        <div class="feedback-answer"><b>正确答案：</b>${esc(answerDetail(question))}</div>
-        ${question.explanation ? `<div class="feedback-explanation">${esc(question.explanation)}</div>` : ""}
-        ${question.source ? `<div class="feedback-source">来源：${esc(question.source)}</div>` : ""}
-      </div>`;
+      <div class="feedback-answer"><b>正确答案：</b>${esc(answerDetail(question))}</div>
+      ${question.explanation ? `<div class="feedback-explanation">${esc(question.explanation)}</div>` : ""}
+      ${correct ? "" : reasonChipsMarkup(practice)}
+      ${question.source ? `<div class="feedback-source">来源：${esc(question.source)}</div>` : ""}
+    </div>`;
+  }
+
+  function reasonChipsMarkup(practice) {
+    const chosen = practice.reasonKey || "";
+    return `<div class="reason-row"><span class="reason-label">这次错在：</span>${Object.entries(WRONG_REASONS)
+      .map(([key, label]) => `<button class="reason-chip${chosen === key ? " is-active" : ""}" type="button" data-action="practice-reason" data-reason="${key}">${label}</button>`)
+      .join("")}</div>`;
+  }
+
+  async function pickReason(key) {
+    const practice = state.practice;
+    if (!practice || !WRONG_REASONS[key]) return;
+    const question = practiceCurrent();
+    if (!question || practice.currentCorrect !== false) return;
+    const stats = questionStats(question);
+    const reasons = Object.assign({}, stats.reasons || {});
+    const previous = practice.reasonKey;
+    if (previous && previous !== key && reasons[previous]) {
+      reasons[previous] = Math.max(0, reasons[previous] - 1);
+    }
+    if (previous !== key) {
+      reasons[key] = (reasons[key] || 0) + 1;
+      practice.reasonKey = key;
+    }
+    stats.reasons = reasons;
+    stats.lastReason = key;
+    question.stats = stats;
+    const current = state.currentQuestions.find((item) => item.id === question.id);
+    if (current) current.stats = stats;
+    const all = state.allQuestions.find((item) => item.id === question.id);
+    if (all) all.stats = stats;
+    $$("#practice-stage .reason-chip").forEach((button) => button.classList.toggle("is-active", button.dataset.reason === key));
+    try {
+      await DB.updateQuestion(question.id, { stats });
+    } catch (err) {
+      /* optional */
+    }
+    toast(`已记录错因：${WRONG_REASONS[key]}`, "success", 1600);
   }
 
   function renderPracticeQuestion() {
@@ -7758,6 +8187,7 @@ D. 可触发性
     practice.answered = false;
     practice.revealed = false;
     practice.currentCorrect = null;
+    practice.reasonKey = "";
     renderPracticeQuestion();
     $("#practice-root .practice-scroll")?.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -8137,17 +8567,69 @@ D. 可触发性
     return String(value).padStart(3, "0");
   }
 
+  function paperConfig(bank) {
+    const saved = bank.paperConfig || {};
+    const types = Array.isArray(saved.types) ? saved.types.filter((type) => QUESTION_TYPES.includes(type)) : [];
+    return {
+      size: clamp(Math.floor(Number(saved.size) || PAPER_SIZE), 1, 100),
+      types: types.length ? types : QUESTION_TYPES.slice(),
+      scope: PAPER_SCOPES[saved.scope] ? saved.scope : "all",
+    };
+  }
+
+  function paperPool(questions, config) {
+    return questions.filter((question) => {
+      if (!config.types.includes(question.type)) return false;
+      if (config.scope === "wrong") return isWrong(question);
+      if (config.scope === "favorite") return Boolean(question.favorite);
+      return true;
+    });
+  }
+
+  async function savePaperConfig() {
+    const page = state.papersPage;
+    if (!page) return;
+    page.bank.paperConfig = Object.assign({}, page.config, { types: page.config.types.slice() });
+    try {
+      await DB.putBank(page.bank);
+    } catch (err) {
+      toast("配置保存失败：" + err.message, "error");
+    }
+  }
+
+  function paperConfigHint(config, pool) {
+    const n = pool.length;
+    if (!n) return { ok: false, text: "当前范围和题型下没有题目，换一个范围或题型试试。" };
+    if (n < 2) return { ok: false, text: "当前范围只有 1 道题，至少需要 2 道才能组卷。" };
+    const perPaper = Math.min(config.size, n);
+    const slots = PAPER_BATCH * perPaper;
+    if (n <= slots) {
+      return {
+        ok: true,
+        perPaper,
+        slots,
+        text: `当前范围 ${n} 题 · 每套 ${perPaper} 题 × ${PAPER_BATCH} 套 = ${slots} 道次，一批覆盖全部 ${n} 题${perPaper < config.size ? `（题目不够，每套按 ${perPaper} 题出卷）` : ""}。`,
+      };
+    }
+    return {
+      ok: true,
+      perPaper,
+      slots,
+      text: `当前范围 ${n} 题，一批装不下：按轮转顺序出卷，约 ${Math.ceil(n / slots)} 批（${Math.ceil(n / slots) * PAPER_BATCH} 套）覆盖全部题目。`,
+    };
+  }
+
   /**
    * 规划一批卷子的实例序列（题目 id 数组，长度 = 10 × 每套题量）。
-   * - 题量 ≤ 300：每题至少出现一次（覆盖全部题目），余量随机补齐；
-   * - 题量 > 300：从题库轮转指针顺序取 300 个，多批之后自然覆盖全部题目。
+   * - 题目数 ≤ 总道次：每题至少出现一次（覆盖全部题目），余量随机补齐；
+   * - 题目数 > 总道次：从题库轮转指针顺序取题，多批之后自然覆盖全部题目。
    * 同时返回每套题量与轮转剩余信息。
    */
-  function planBatch(questions, paperState) {
+  function planBatch(questions, paperState, size) {
     const n = questions.length;
     if (!n) return null;
     const byId = new Map(questions.map((question) => [question.id, question]));
-    const perPaper = Math.min(PAPER_SIZE, n);
+    const perPaper = Math.min(size, n);
     const slots = PAPER_BATCH * perPaper;
 
     if (n <= slots) {
@@ -8189,36 +8671,40 @@ D. 可触发性
     return { instances: drawn, perPaper, coveredCount: new Set(drawn).size, rotateLeft: deck.length - pos };
   }
 
-  /** 把实例序列切成 10 套，并修复同一套内的重复题（与别的套交换）。 */
+  /**
+   * 把实例序列切成 N 套，保证每套题量一致、卷内不重复。
+   * 贪心策略：每套卷每次优先选「剩余次数最多」的题（同数随机），再在卷内打乱顺序。
+   * 可以证明不会死锁：剩余次数等于剩余套数的题最多只有每套题量个，
+   * 本套优先把它们都收进来，之后任何题的剩余次数都严格小于剩余套数，
+   * 因此后续每套都凑得齐（前提：每题次数 ≤ 套数，由 planBatch 保证）。
+   */
   function dealPapers(sequence, perPaper, paperCount) {
+    const remaining = new Map();
+    sequence.forEach((id) => remaining.set(id, (remaining.get(id) || 0) + 1));
     const papers = [];
-    for (let i = 0; i < paperCount; i += 1) {
-      papers.push(sequence.slice(i * perPaper, (i + 1) * perPaper).slice());
-    }
     for (let p = 0; p < paperCount; p += 1) {
-      const seen = new Set();
-      for (let i = 0; i < papers[p].length; i += 1) {
-        const id = papers[p][i];
-        if (!seen.has(id)) {
-          seen.add(id);
-          continue;
-        }
-        let swapped = false;
-        for (let q = 0; q < paperCount && !swapped; q += 1) {
-          if (q === p || papers[q].includes(id)) continue;
-          for (let j = 0; j < papers[q].length; j += 1) {
-            const candidate = papers[q][j];
-            if (!seen.has(candidate)) {
-              papers[p][i] = candidate;
-              papers[q][j] = id;
-              seen.add(candidate);
-              swapped = true;
-              break;
-            }
+      const paper = [];
+      const used = new Set();
+      while (paper.length < perPaper) {
+        let bestCount = 0;
+        const ties = [];
+        for (const [id, count] of remaining) {
+          if (count <= 0 || used.has(id)) continue;
+          if (count > bestCount) {
+            bestCount = count;
+            ties.length = 0;
+            ties.push(id);
+          } else if (count === bestCount) {
+            ties.push(id);
           }
         }
-        if (!swapped) throw new Error("组卷失败：题量太少，无法保证卷内不重复");
+        if (!ties.length) throw new Error("组卷失败：题目数量不足以组成卷子");
+        const pick = ties[Math.floor(Math.random() * ties.length)];
+        paper.push(pick);
+        used.add(pick);
+        remaining.set(pick, bestCount - 1);
       }
+      papers.push(shuffle(paper));
     }
     papers.forEach((paper) => {
       if (new Set(paper).size !== perPaper) throw new Error("组卷失败：卷内出现重复题");
@@ -8230,12 +8716,15 @@ D. 可触发性
     const page = state.papersPage;
     if (!page) return;
     const { bank } = page;
-    if (page.questions.length < 2) {
-      toast("题库里至少要有 2 道题才能组卷", "error");
+    const config = page.config || paperConfig(bank);
+    const pool = paperPool(page.questions, config);
+    const hint = paperConfigHint(config, pool);
+    if (!hint.ok) {
+      toast(hint.text, "error", 5000);
       return;
     }
     const paperState = ensurePaperState(bank);
-    const plan = planBatch(page.questions, paperState);
+    const plan = planBatch(pool, paperState, config.size);
     let papers;
     try {
       papers = dealPapers(plan.instances, plan.perPaper, PAPER_BATCH);
@@ -8246,12 +8735,14 @@ D. 可触发性
     const startNo = paperState.nextNo;
     const batch = Math.floor((startNo - 1) / PAPER_BATCH) + 1;
     const now = Date.now();
+    const snapshot = { size: plan.perPaper, types: config.types.slice(), scope: config.scope };
     const records = papers.map((ids, index) => ({
       id: uid(),
       bankId: bank.id,
       no: startNo + index,
       batch,
       perPaper: plan.perPaper,
+      config: snapshot,
       questionIds: ids,
       createdAt: now,
     }));
@@ -8267,9 +8758,8 @@ D. 可触发性
     page.papers = await DB.getPapers(bank.id);
     if (state.currentBank && state.currentBank.id === bank.id) state.currentBank = bank;
     renderPapersView();
-    const covered = plan.coveredCount;
     toast(
-      `已生成第 ${pad3(startNo)}–${pad3(startNo + PAPER_BATCH - 1)} 套，共 ${PAPER_BATCH} 套 · 本批覆盖 ${covered} 题`,
+      `已生成第 ${pad3(startNo)}–${pad3(startNo + PAPER_BATCH - 1)} 套 · 每套 ${plan.perPaper} 题 · 本批覆盖 ${plan.coveredCount} 题`,
       "success",
       4200
     );
@@ -8331,13 +8821,22 @@ D. 可触发性
       location.hash = "#/";
       return;
     }
-    state.papersPage = { bank, questions, papers };
+    state.papersPage = { bank, questions, papers, config: paperConfig(bank) };
     state.currentBank = bank;
     state.reviewKind = null;
     document.title = "智能组卷 · " + (bank.title || "题库") + " · 拾光题库";
     renderPapersView();
     updateChrome();
     updateStorage();
+  }
+
+  function paperScopeLabel(config) {
+    if (!config || !config.scope) return "全部题目";
+    const parts = [PAPER_SCOPES[config.scope] || "全部题目"];
+    if (Array.isArray(config.types) && config.types.length && config.types.length < QUESTION_TYPES.length) {
+      parts.push(config.types.map((type) => typeLabel(type, true)).join("/"));
+    }
+    return parts.join(" · ");
   }
 
   function paperCard(paper) {
@@ -8348,7 +8847,7 @@ D. 可触发性
           <span class="paper-no">第 ${pad3(paper.no)} 套</span>
           <span class="paper-date">${formatShort(paper.createdAt)}</span>
         </div>
-        <p class="paper-meta">${covered} 道题 · 卷内不重复 · 批次 ${paper.batch || "?"}</p>
+        <p class="paper-meta">${covered} 道题 · 卷内不重复 · ${esc(paperScopeLabel(paper.config))}</p>
         <div class="paper-card-foot"><span>查看 / 打印</span><span class="go">${icon("arrow-right")}</span></div>
       </div>`;
   }
@@ -8358,11 +8857,19 @@ D. 可触发性
     const view = $("#view");
     if (!page || !view) return;
     const { bank, questions, papers } = page;
-    const perPaper = Math.min(PAPER_SIZE, questions.length);
+    const config = page.config || paperConfig(bank);
+    page.config = config;
+    const pool = paperPool(questions, config);
+    const hint = paperConfigHint(config, pool);
+    const typed = questions.filter((question) => config.types.includes(question.type));
+    const poolCounts = {
+      all: typed.length,
+      wrong: typed.filter(isWrong).length,
+      favorite: typed.filter((question) => question.favorite).length,
+    };
     const totalSlots = papers.reduce((sum, paper) => sum + (paper.questionIds?.length || 0), 0);
-    const rotated = questions.length > PAPER_BATCH * Math.min(PAPER_SIZE, questions.length);
     const nextNo = ensurePaperState(bank).nextNo;
-    const nextBatch = Math.floor((nextNo - 1) / PAPER_BATCH) + 1;
+    const rotated = hint.ok && pool.length > hint.slots;
 
     view.innerHTML = `
       <section class="page papers-page">
@@ -8371,24 +8878,50 @@ D. 可触发性
           <div>
             <p class="eyebrow">PAPER GENERATOR · ${formatShort(bank.createdAt)}</p>
             <h1>智能组卷</h1>
-            <p class="lede">每套 ${perPaper} 道题、卷内不重复；每批 ${PAPER_BATCH} 套，一批覆盖题库全部题目。生成后可查看、打印、复盘。</p>
+            <p class="lede">自选题量、题型和范围。每套卷内不重复，每批 ${PAPER_BATCH} 套，一批尽量覆盖范围内的全部题目。生成后可查看、打印、复盘。</p>
           </div>
           <div class="page-actions">
             <button class="btn btn-ghost" type="button" data-action="clear-papers" ${papers.length ? "" : "disabled"}>${icon("trash")} 清空卷子</button>
-            <button class="btn btn-primary" type="button" data-action="generate-papers" ${questions.length >= 2 ? "" : "disabled"}>${icon("spark")} ${papers.length ? "继续生成 10 套" : "生成 10 套卷子"}</button>
+            <button class="btn btn-primary" type="button" data-action="generate-papers" ${hint.ok ? "" : "disabled"}>${icon("spark")} ${papers.length ? "继续生成 10 套" : "生成 10 套卷子"}</button>
           </div>
         </header>
 
-        <section class="stat-row paper-summary">
+        <section class="paper-config">
+          <div class="config-row">
+            <span class="config-label">每套题量</span>
+            <div class="config-chips">
+              ${[10, 20, 30, 50]
+                .map((value) => `<button class="config-chip${config.size === value ? " is-active" : ""}" type="button" data-action="paper-size" data-size="${value}">${value} 题</button>`)
+                .join("")}
+            </div>
+            <label class="config-custom">自定义 <input class="input" type="number" min="1" max="100" step="1" value="${config.size}" data-field="paper-size-input" aria-label="自定义每套题量"> 题</label>
+          </div>
+          <div class="config-row">
+            <span class="config-label">题型</span>
+            <div class="config-chips">
+              ${QUESTION_TYPES.map((type) => {
+                const count = questions.filter((question) => question.type === type).length;
+                return `<button class="config-chip${config.types.includes(type) ? " is-active" : ""}" type="button" data-action="paper-type" data-type="${type}">${typeLabel(type, true)}<em>${count}</em></button>`;
+              }).join("")}
+            </div>
+          </div>
+          <div class="config-row">
+            <span class="config-label">范围</span>
+            <div class="config-chips">
+              ${Object.entries(PAPER_SCOPES)
+                .map(([key, label]) => `<button class="config-chip${config.scope === key ? " is-active" : ""}" type="button" data-action="paper-scope" data-scope="${key}">${label}<em>${poolCounts[key]}</em></button>`)
+                .join("")}
+            </div>
+          </div>
+          <p class="config-hint${hint.ok ? "" : " is-warn"}">${icon(hint.ok ? "info" : "alert")} ${esc(hint.text)}</p>
+        </section>
+
+        <section class="stat-row">
           <div class="stat"><b>${String(papers.length).padStart(2, "0")}</b><span>已生成卷子</span></div>
-          <div class="stat"><b>${String(questions.length).padStart(2, "0")}</b><span>题库题目</span></div>
-          <div class="stat"><b>${perPaper}</b><span>每套题量</span></div>
-          <div class="stat"><b>${nextBatch}</b><span>下一批卷号</span></div>
-          <div class="stat-note">${icon(rotated ? "refresh" : "check-circle")}<span>${
-            rotated
-              ? `题库超过 ${PAPER_BATCH * perPaper} 题，一批装不下全部题目，已开启轮转：多批之后即可覆盖所有题目。`
-              : `每批 ${PAPER_BATCH} 套都会覆盖题库全部 ${questions.length} 道题（题少的套卷会重复出现部分题，卷内不会重复）。`
-          }</span></div>
+          <div class="stat"><b>${String(pool.length).padStart(2, "0")}</b><span>范围内题目</span></div>
+          <div class="stat"><b>${hint.ok ? hint.perPaper : "—"}</b><span>每套题量</span></div>
+          <div class="stat"><b>${Math.floor((nextNo - 1) / PAPER_BATCH) + 1}</b><span>下一批批次</span></div>
+          <div class="stat-note">${icon(rotated ? "refresh" : "check-circle")}<span>卷号自动累加，当前已出到第 ${pad3(nextNo)} 套。${rotated ? "范围内题目一批装不下，多按几次「继续生成」即可覆盖全部。" : "每批都会覆盖范围内的全部题目。"}</span></div>
         </section>
 
         ${
@@ -8398,7 +8931,7 @@ D. 可触发性
             : `<div class="review-empty">
           <div class="q-empty-icon">${icon("file")}</div>
           <h2>还没有卷子</h2>
-          <p>点右上角「生成 10 套卷子」，系统会自动抽题组卷：每套 ${perPaper} 道题互不重复，同一批 10 套合起来覆盖题库全部题目。</p>
+          <p>先选好题量、题型和范围，再点右上角「生成 10 套卷子」。每套卷内不重复，同一批 ${PAPER_BATCH} 套合起来尽量覆盖范围内的全部题目。</p>
         </div>`
         }
       </section>`;
@@ -8472,7 +9005,7 @@ D. 可触发性
         <article class="paper-sheet">
           <header class="sheet-head">
             <h1>${esc(bank.title || "题库")} · 第 ${pad3(paper.no)} 套</h1>
-            <p>${formatDate(paper.createdAt)} · 共 ${items.length} 题 · 卷内不重复 · 拾光题库自动组卷</p>
+            <p>${formatDate(paper.createdAt)} · 共 ${items.length} 题 · 卷内不重复 · ${esc(paperScopeLabel(paper.config))}</p>
           </header>
           <ol class="sheet-questions">${items.map(sheetQuestionRow).join("")}</ol>
           <section class="sheet-answers">
@@ -8481,6 +9014,195 @@ D. 可触发性
             ${explanations ? `<div class="sheet-explains"><h3>解析</h3>${explanations}</div>` : ""}
           </section>
         </article>
+      </section>`;
+  }
+
+  /* ---------- 错题分析 ---------- */
+  async function loadAnalysis() {
+    const [banks, questions] = await Promise.all([DB.getAllBanks(), DB.getAllQuestions()]);
+    state.banks = banks;
+    state.allQuestions = questions;
+    state.currentBank = null;
+    state.currentQuestions = [];
+    state.reviewKind = null;
+    state.analysisBankId = "";
+    document.title = "错题分析 · 拾光题库";
+    renderAnalysis();
+    updateChrome();
+    updateStorage();
+  }
+
+  function analysisData(bankId) {
+    const list = state.allQuestions.filter((question) => !bankId || question.bankId === bankId);
+    const byType = QUESTION_TYPES.map((type) => {
+      const items = list.filter((question) => question.type === type);
+      const attempts = items.reduce((sum, question) => sum + (question.stats?.attempts || 0), 0);
+      const correct = items.reduce((sum, question) => sum + (question.stats?.correct || 0), 0);
+      return {
+        type,
+        total: items.length,
+        attempts,
+        correct,
+        accuracy: attempts ? Math.round((correct / attempts) * 100) : null,
+        wrongNow: items.filter(isWrong).length,
+      };
+    });
+    const attempts = byType.reduce((sum, row) => sum + row.attempts, 0);
+    const correct = byType.reduce((sum, row) => sum + row.correct, 0);
+    const wrongTotal = list.reduce((sum, question) => sum + (question.stats?.wrong || 0), 0);
+    const reasons = {};
+    list.forEach((question) => {
+      Object.entries(question.stats?.reasons || {}).forEach(([key, count]) => {
+        if (WRONG_REASONS[key] && count > 0) reasons[key] = (reasons[key] || 0) + count;
+      });
+    });
+    const tagged = Object.values(reasons).reduce((sum, count) => sum + count, 0);
+    const weakest = byType
+      .filter((row) => row.accuracy !== null && row.attempts >= 3)
+      .sort((a, b) => a.accuracy - b.accuracy)[0] || null;
+    const top = list
+      .filter((question) => (question.stats?.wrong || 0) > 0)
+      .sort((a, b) => (b.stats.wrong || 0) - (a.stats.wrong || 0) || (b.stats.lastAt || 0) - (a.stats.lastAt || 0))
+      .slice(0, 15);
+    return { list, byType, attempts, correct, accuracy: attempts ? Math.round((correct / attempts) * 100) : 0, wrongNow: list.filter(isWrong).length, wrongTotal, reasons, tagged, weakest, top };
+  }
+
+  function analysisScopeLabel() {
+    if (!state.analysisBankId) return "全部题库";
+    const bank = state.banks.find((item) => item.id === state.analysisBankId);
+    return bank ? bank.title : "全部题库";
+  }
+
+  function startTargetedPractice(questions, label) {
+    if (!questions.length) {
+      toast("这个范围内暂时没有可重练的题");
+      return;
+    }
+    startPractice(questions.slice(0, 50), {
+      bankId: state.analysisBankId || null,
+      title: label,
+      mode: "wrong",
+      modeLabel: label,
+      returnHash: "#/analysis",
+    });
+  }
+
+  function renderAnalysis() {
+    const view = $("#view");
+    if (!view) return;
+    const data = analysisData(state.analysisBankId);
+    const typeRows = data.byType
+      .filter((row) => row.attempts > 0)
+      .sort((a, b) => (a.accuracy ?? 101) - (b.accuracy ?? 101));
+    const weakCount = typeRows.filter((row) => data.accuracy !== null && row.accuracy < data.accuracy && row.attempts >= 3).length;
+    const reasonTotal = Object.values(data.reasons).reduce((sum, count) => sum + count, 0);
+    const reasonRows = Object.entries(WRONG_REASONS)
+      .map(([key, label]) => ({ key, label, count: data.reasons[key] || 0 }))
+      .filter((row) => row.count > 0)
+      .sort((a, b) => b.count - a.count);
+
+    view.innerHTML = `
+      <section class="page analysis-page">
+        <header class="review-head">
+          <div>
+            <p class="eyebrow">WRONG ANSWER ANALYSIS</p>
+            <h1>错题分析</h1>
+            <p>按题型看正确率，找出薄弱题型；统计错因分布，集中重练最常错的题。答错后点一下错因标签，这里的统计会更准。</p>
+          </div>
+          <div class="page-actions">
+            <div class="select-wrap">
+              <select data-field="analysis-bank" aria-label="选择题库范围">
+                <option value=""${state.analysisBankId ? "" : " selected"}>全部题库</option>
+                ${state.banks
+                  .map((bank) => `<option value="${esc(bank.id)}"${state.analysisBankId === bank.id ? " selected" : ""}>${esc(bank.title)}</option>`)
+                  .join("")}
+              </select>
+              ${icon("chevron-down")}
+            </div>
+            <button class="btn btn-primary" type="button" data-action="retrain-top" ${data.top.length ? "" : "disabled"}>${icon("target")} 集中重练最常错的题</button>
+          </div>
+        </header>
+
+        ${
+          data.attempts
+            ? `
+        <section class="stat-row">
+          <div class="stat"><b>${String(data.attempts).padStart(2, "0")}</b><span>累计答题</span></div>
+          <div class="stat"><b>${data.accuracy}%</b><span>总正确率</span></div>
+          <div class="stat"><b>${String(data.wrongNow).padStart(2, "0")}</b><span>待攻克错题</span></div>
+          <div class="stat"><b>${data.weakest ? typeLabel(data.weakest.type, true) : "—"}</b><span>最薄弱题型${data.weakest ? ` · ${data.weakest.accuracy}%` : ""}</span></div>
+          <div class="stat-note">${icon("chart")}<span>${esc(analysisScopeLabel())} · 按题型正确率从低到高排列，低于总正确率 ${data.accuracy}% 的题型标为薄弱（${weakCount} 个）。</span></div>
+        </section>
+
+        <div class="analysis-grid">
+          <section class="analysis-card">
+            <div class="section-head"><h2>按题型看正确率</h2><span class="section-meta">正确率 = 答对次数 / 答题次数</span></div>
+            <div class="type-table">
+              ${typeRows
+                .map((row) => {
+                  const weak = data.accuracy !== null && row.accuracy < data.accuracy && row.attempts >= 3;
+                  return `<div class="type-row">
+                    <span class="type-name"><span class="q-badge ${typeClass(row.type)}">${typeLabel(row.type, true)}</span>${weak ? '<span class="q-badge weak">薄弱</span>' : ""}</span>
+                    <div class="type-bar"><i style="width:${row.accuracy}%"></i></div>
+                    <span class="type-acc">${row.accuracy}%</span>
+                    <span class="type-meta">${row.correct} / ${row.attempts} 次</span>
+                    <button class="btn btn-ghost btn-sm" type="button" data-action="retrain-type" data-type="${row.type}" ${row.wrongNow ? "" : "disabled"}>${icon("refresh")} 重练 ${row.wrongNow} 错题</button>
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </section>
+
+          <section class="analysis-card">
+            <div class="section-head"><h2>错因分布</h2><span class="section-meta">${reasonTotal ? "已标注 " + reasonTotal + " 次" : "还没有标注"}</span></div>
+            ${
+              reasonTotal
+                ? `<div class="reason-bars">${reasonRows
+                    .map(
+                      (row) =>
+                        `<div class="reason-bar-row"><span class="reason-bar-label">${row.label}</span><div class="reason-bar"><i style="width:${Math.round((row.count / reasonTotal) * 100)}%"></i></div><b>${row.count}</b><small>${Math.round((row.count / reasonTotal) * 100)}%</small></div>`
+                    )
+                    .join("")}</div>
+                  <p class="analysis-hint">${data.wrongTotal > data.tagged ? `累计答错 ${data.wrongTotal} 次，其中 ${data.wrongTotal - data.tagged} 次还没标错因。下次答错后点一下标签即可补上。` : "每一道错题都标了错因，继续保持。"}</p>`
+                : `<div class="review-empty is-small"><div class="q-empty-icon">${icon("spark")}</div><h3>还没有错因记录</h3><p>练习时答错一题，题下方会出现「这次错在」标签，点一下就能记下原因。多记几次，这里就能看出你是粗心多，还是知识点没掌握。</p></div>`
+            }
+          </section>
+        </div>
+
+        <section class="analysis-card">
+          <div class="section-head"><h2>最常错的题</h2><span class="section-meta">按答错次数排序 · 最多显示 15 道</span></div>
+          ${
+            data.top.length
+              ? `<div class="top-list">${data.top
+                  .map((question, index) => {
+                    const stats = questionStats(question);
+                    const bank = state.banks.find((item) => item.id === question.bankId);
+                    return `<div class="top-row" data-action="edit-question" data-id="${esc(question.id)}" role="button" tabindex="0">
+                      <span class="top-rank">${index + 1}</span>
+                      <div class="top-body">
+                        <div class="q-badges">
+                          <span class="q-badge ${typeClass(question.type)}">${typeLabel(question.type, true)}</span>
+                          ${!state.analysisBankId && bank ? `<span class="review-bank-label">${esc(bank.title)}</span>` : ""}
+                          ${stats.lastReason && WRONG_REASONS[stats.lastReason] ? `<span class="q-badge reason">${WRONG_REASONS[stats.lastReason]}</span>` : ""}
+                          ${question.favorite ? `<span class="q-badge stat">收藏</span>` : ""}
+                        </div>
+                        <div class="q-stem">${esc(question.stem)}</div>
+                      </div>
+                      <span class="top-count">错 ${stats.wrong} 次<span>练 ${stats.attempts} 次</span></span>
+                    </div>`;
+                  })
+                  .join("")}</div>
+                  <div class="analysis-actions"><button class="btn btn-soft" type="button" data-action="retrain-top">${icon("target")} 集中重练这 ${data.top.length} 道</button></div>`
+              : `<div class="review-empty is-small"><div class="q-empty-icon">${icon("check-circle")}</div><h3>没有错题记录</h3><p>去题库练几道题，答错的题会出现在这里。</p></div>`
+          }
+        </section>`
+            : `<div class="review-empty">
+                <div class="q-empty-icon">${icon("chart")}</div>
+                <h2>还没有答题记录</h2>
+                <p>${state.allQuestions.length ? "先去题库练几道题，错题分析会按题型、错因和最常错的题给出统计。" : "先导入资料生成题库，再开始练习。"}</p>
+                <a class="btn btn-primary" href="#/">${icon("library")} 去我的题库</a>
+              </div>`
+        }
       </section>`;
   }
 
@@ -8743,6 +9465,29 @@ D. 可触发性
       case "generate-papers":
         generatePapersBatch();
         break;
+      case "paper-size":
+        setPaperSize(Number(actionEl.dataset.size));
+        break;
+      case "paper-type":
+        togglePaperType(actionEl.dataset.type);
+        break;
+      case "paper-scope":
+        setPaperScope(actionEl.dataset.scope);
+        break;
+      case "retrain-type": {
+        const data = analysisData(state.analysisBankId);
+        const list = data.list.filter((question) => question.type === actionEl.dataset.type && isWrong(question));
+        startTargetedPractice(list, `${typeLabel(actionEl.dataset.type, true)}错题重练`);
+        break;
+      }
+      case "retrain-top": {
+        const data = analysisData(state.analysisBankId);
+        startTargetedPractice(data.top, "最常错的题重练");
+        break;
+      }
+      case "practice-reason":
+        pickReason(actionEl.dataset.reason);
+        break;
       case "open-paper":
         if (id) location.hash = "#/paper/" + encodeURIComponent(id);
         break;
@@ -8936,6 +9681,42 @@ D. 可触发性
     ]);
   }
 
+  function setPaperSize(size) {
+    const page = state.papersPage;
+    if (!page || !(size >= 1 && size <= 100)) return;
+    page.config.size = Math.floor(size);
+    renderPapersView();
+    savePaperConfig();
+  }
+
+  function togglePaperType(type) {
+    const page = state.papersPage;
+    if (!page || !QUESTION_TYPES.includes(type)) return;
+    const types = page.config.types.slice();
+    const index = types.indexOf(type);
+    if (index >= 0) {
+      if (types.length === 1) {
+        toast("至少保留一种题型");
+        return;
+      }
+      types.splice(index, 1);
+    } else {
+      types.push(type);
+      types.sort((a, b) => QUESTION_TYPES.indexOf(a) - QUESTION_TYPES.indexOf(b));
+    }
+    page.config.types = types;
+    renderPapersView();
+    savePaperConfig();
+  }
+
+  function setPaperScope(scope) {
+    const page = state.papersPage;
+    if (!page || !PAPER_SCOPES[scope]) return;
+    page.config.scope = scope;
+    renderPapersView();
+    savePaperConfig();
+  }
+
   function updateFilterButtons() {
     const wrong = $('[data-action="filter-wrong"]');
     if (wrong) wrong.classList.toggle("is-active", state.wrongOnly);
@@ -8961,6 +9742,21 @@ D. 可触发性
       state.currentBank.description = event.target.value;
       autoGrow(event.target);
       scheduleBankSave();
+    } else if (field === "paper-size-input") {
+      const page = state.papersPage;
+      const value = Math.floor(Number(event.target.value));
+      if (page && value >= 1 && value <= 100 && value !== page.config.size) {
+        page.config.size = value;
+        $$('[data-action="paper-size"]').forEach((button) => button.classList.toggle("is-active", Number(button.dataset.size) === value));
+        const hint = paperConfigHint(page.config, paperPool(page.questions, page.config));
+        const hintEl = $(".config-hint");
+        if (hintEl) {
+          hintEl.classList.toggle("is-warn", !hint.ok);
+          hintEl.innerHTML = `${icon(hint.ok ? "info" : "alert")} ${esc(hint.text)}`;
+        }
+        const generate = $('[data-action="generate-papers"]');
+        if (generate) generate.disabled = !hint.ok;
+      }
     }
   }
 
@@ -8971,6 +9767,20 @@ D. 可触发性
       renderQuestionList();
     } else if (field === "bank-title" || field === "bank-desc") {
       scheduleBankSave();
+    } else if (field === "paper-size-input") {
+      const page = state.papersPage;
+      if (!page) return;
+      const value = Math.floor(Number(event.target.value));
+      if (value >= 1 && value <= 100) {
+        page.config.size = value;
+        renderPapersView();
+        savePaperConfig();
+      } else {
+        event.target.value = String(page.config.size);
+      }
+    } else if (field === "analysis-bank") {
+      state.analysisBankId = event.target.value;
+      renderAnalysis();
     }
   }
 
