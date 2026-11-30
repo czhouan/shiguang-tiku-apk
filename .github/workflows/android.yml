@@ -12,7 +12,28 @@ permissions:
   contents: write
 
 jobs:
+  # 打了 tag 的提交不再跑分支构建：tag 推送会单独触发一次并发布 Release
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tagged: ${{ steps.detect.outputs.tagged }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: detect
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
+          elif git tag --points-at HEAD | grep -q .; then
+            echo "tagged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "tagged=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check
+    if: needs.check.outputs.tagged != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
