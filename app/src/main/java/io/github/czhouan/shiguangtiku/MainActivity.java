@@ -1,4 +1,4 @@
-package com.shiguang.tiku;
+package io.github.czhouan.shiguangtiku;
 
 import android.app.Activity;
 import android.content.ContentValues;
@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new NativeBridge(), "ShiGuangNative");
 
-        Toast.makeText(this, "拾光题库 v1.3.0 (4)", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "拾光题库 v1.4.0 (5)", Toast.LENGTH_SHORT).show();
         webView.loadUrl(PAGE_URL);
     }
 

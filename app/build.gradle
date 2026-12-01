@@ -3,16 +3,16 @@ plugins {
 }
 
 android {
-    namespace 'com.shiguang.tiku'
+    namespace 'io.github.czhouan.shiguangtiku'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.shiguang.tiku'
+        applicationId 'io.github.czhouan.shiguangtiku'
         // minSdk 29 (Android 10)：保证 MediaStore.Downloads 导出保存路径可用
         minSdk 29
         targetSdk 34
-        versionCode 4
-        versionName '1.3.0'
+        versionCode 5
+        versionName '1.4.0'
     }
 
     buildTypes {
