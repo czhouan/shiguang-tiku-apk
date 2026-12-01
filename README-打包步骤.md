@@ -84,7 +84,7 @@
 1. 本地重新生成单文件版 `拾光题库.html`，覆盖仓库里的
    `app/src/main/assets/shiguang-tiku.html`（注意保持 ASCII 文件名）；
 2. **同步升版本号**：改 `app/build.gradle` 里的 `versionCode`（+1，必须单调递增）
-   和 `versionName`（如 `1.0.1`）；改 `MainActivity.java` 里的版本 Toast 文案；
+   和 `versionName`（如 `1.0.1`）；改 `MainActivity.java` 里的版本 Toast 文案（只显示版本名，不显示 versionCode）；
    三处保持一致；
 3. push → Actions 自动重新出 APK；也可以打 `v1.0.1` tag 让 APK 挂到 GitHub Releases。
 
