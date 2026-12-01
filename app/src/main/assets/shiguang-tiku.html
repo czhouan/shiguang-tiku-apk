@@ -4786,6 +4786,73 @@ kbd {
   .type-row .btn { grid-area: btn; justify-self: end; }
 }
 
+/* ---------- 卷子直接刷题 ---------- */
+.paper-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+
+.paper-play:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.paper-play .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.attempt-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--r-sm);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.attempt-main {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.attempt-main b {
+  color: var(--accent-deep);
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+
+.attempt-main span {
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.attempt-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
 </style>
 </head>
 <body>
@@ -4965,7 +5032,7 @@ kbd {
         <button class="theme-toggle" type="button" data-action="toggle-theme">
           <span class="theme-toggle-track"><i></i></span><span class="theme-label">深色模式</span><svg class="icon theme-icon"><use href="#i-sun"></use></svg>
         </button>
-        <span class="version">拾光题库 v1.2 · 离线可用</span>
+        <span class="version">拾光题库 v1.3 · 离线可用</span>
       </div>
     </aside>
 
@@ -7869,6 +7936,7 @@ D. 可触发性
       mode: opts.mode || "sequence",
       modeLabel: opts.modeLabel || MODE_LABEL[opts.mode] || "练习",
       returnHash: opts.returnHash || location.hash,
+      paperId: opts.paperId || null,
       finished: false,
     };
     closeMenu();
@@ -8199,7 +8267,7 @@ D. 可触发性
     commitPracticeAnswer(correct);
   }
 
-  function finishPractice() {
+  async function finishPractice() {
     const practice = state.practice;
     if (!practice) return;
     practice.finished = true;
@@ -8211,17 +8279,47 @@ D. 可触发性
     const elapsed = Math.floor((Date.now() - practice.startedAt) / 1000);
     const wrongResults = practice.results.filter((result) => !result.correct);
 
+    // 先落库再渲染：退回试卷页时能立刻看到本次成绩
+    const writes = [];
     if (practice.bankId) {
-      DB.getBank(practice.bankId)
-        .then((bank) => {
-          if (!bank) return;
-          bank.lastPracticedAt = Date.now();
-          bank.practiceCount = (bank.practiceCount || 0) + 1;
-          bank.updatedAt = Date.now();
-          return DB.putBank(bank);
-        })
-        .catch(() => {});
+      writes.push(
+        DB.getBank(practice.bankId)
+          .then((bank) => {
+            if (!bank) return;
+            bank.lastPracticedAt = Date.now();
+            bank.practiceCount = (bank.practiceCount || 0) + 1;
+            bank.updatedAt = Date.now();
+            return DB.putBank(bank);
+          })
+          .catch(() => {})
+      );
     }
+
+    // 本卷作答记录：写回卷子，方便回看每套卷的得分和本卷错题
+    if (practice.paperId) {
+      const attempt = {
+        at: Date.now(),
+        correct,
+        total,
+        accuracy,
+        wrongIds: wrongResults.map((result) => result.questionId),
+      };
+      writes.push(
+        DB.getPaper(practice.paperId)
+          .then((paper) => {
+            if (!paper) return;
+            const attempts = Array.isArray(paper.attempts) ? paper.attempts : [];
+            attempts.push(attempt);
+            paper.attempts = attempts.slice(-20);
+            return DB.putPaper(paper);
+          })
+          .catch(() => {})
+      );
+    }
+    await Promise.all(writes);
+
+    const backLabel = practice.paperId ? "回到试卷" : "返回题库";
+    const backIcon = practice.paperId ? "file" : "library";
 
     const stage = $("#practice-stage");
     if (!stage) return;
@@ -8243,7 +8341,7 @@ D. 可触发性
           </div>
           <div class="result-actions">
             ${wrongResults.length ? `<button class="btn btn-soft" type="button" data-action="retry-wrong">${icon("refresh")} 重练错题</button>` : ""}
-            <button class="btn btn-primary" type="button" data-action="back-bank">${icon("library")} 返回题库</button>
+            <button class="btn btn-primary" type="button" data-action="back-bank">${icon(backIcon)} ${backLabel}</button>
           </div>
           ${
             wrongResults.length
@@ -8841,6 +8939,8 @@ D. 可触发性
 
   function paperCard(paper) {
     const covered = paper.perPaper || PAPER_SIZE;
+    const attempts = Array.isArray(paper.attempts) ? paper.attempts : [];
+    const best = attempts.length ? Math.max(...attempts.map((item) => item.accuracy || 0)) : null;
     return `
       <div class="paper-card" data-action="open-paper" data-id="${esc(paper.id)}" role="link" tabindex="0">
         <div class="paper-card-top">
@@ -8848,7 +8948,10 @@ D. 可触发性
           <span class="paper-date">${formatShort(paper.createdAt)}</span>
         </div>
         <p class="paper-meta">${covered} 道题 · 卷内不重复 · ${esc(paperScopeLabel(paper.config))}</p>
-        <div class="paper-card-foot"><span>查看 / 打印</span><span class="go">${icon("arrow-right")}</span></div>
+        <div class="paper-card-foot">
+          <span>${attempts.length ? `已刷 ${attempts.length} 次 · 最好 ${best}%` : "还没作答"}</span>
+          <button class="paper-play" type="button" data-action="practice-paper" data-id="${esc(paper.id)}">${icon("play")} 刷题</button>
+        </div>
       </div>`;
   }
 
@@ -8878,7 +8981,7 @@ D. 可触发性
           <div>
             <p class="eyebrow">PAPER GENERATOR · ${formatShort(bank.createdAt)}</p>
             <h1>智能组卷</h1>
-            <p class="lede">自选题量、题型和范围。每套卷内不重复，每批 ${PAPER_BATCH} 套，一批尽量覆盖范围内的全部题目。生成后可查看、打印、复盘。</p>
+            <p class="lede">自选题量、题型和范围。每套卷内不重复，每批 ${PAPER_BATCH} 套，一批尽量覆盖范围内的全部题目。生成后可直接刷题，也能打印成纸质卷。</p>
           </div>
           <div class="page-actions">
             <button class="btn btn-ghost" type="button" data-action="clear-papers" ${papers.length ? "" : "disabled"}>${icon("trash")} 清空卷子</button>
@@ -8931,7 +9034,7 @@ D. 可触发性
             : `<div class="review-empty">
           <div class="q-empty-icon">${icon("file")}</div>
           <h2>还没有卷子</h2>
-          <p>先选好题量、题型和范围，再点右上角「生成 10 套卷子」。每套卷内不重复，同一批 ${PAPER_BATCH} 套合起来尽量覆盖范围内的全部题目。</p>
+          <p>先选好题量、题型和范围，再点右上角「生成 10 套卷子」。每套卷内不重复，同一批 ${PAPER_BATCH} 套合起来尽量覆盖范围内的全部题目。生成后点卷子上的「刷题」就能直接开练。</p>
         </div>`
         }
       </section>`;
@@ -8953,6 +9056,54 @@ D. 可触发性
     renderPaperDetail();
     updateChrome();
     updateStorage();
+  }
+
+  async function startPaperPractice(paperId) {
+    const paper = await DB.getPaper(paperId);
+    if (!paper) {
+      toast("这张卷子不存在了", "error");
+      return;
+    }
+    const [bank, questions] = await Promise.all([DB.getBank(paper.bankId), DB.getQuestions(paper.bankId)]);
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const items = paper.questionIds.map((id) => byId.get(id)).filter(Boolean);
+    if (!items.length) {
+      toast("这张卷子的题目已经被删除了");
+      return;
+    }
+    startPractice(items, {
+      bankId: paper.bankId,
+      title: `${bank ? bank.title : "题库"} · 第 ${pad3(paper.no)} 套`,
+      mode: "paper",
+      modeLabel: "整卷刷题",
+      returnHash: "#/paper/" + encodeURIComponent(paper.id),
+      paperId: paper.id,
+    });
+  }
+
+  async function retryPaperWrong(paperId) {
+    const paper = await DB.getPaper(paperId);
+    if (!paper || !Array.isArray(paper.attempts) || !paper.attempts.length) return;
+    const last = paper.attempts[paper.attempts.length - 1];
+    const wrongIds = Array.isArray(last.wrongIds) ? last.wrongIds : [];
+    if (!wrongIds.length) {
+      toast("上次全对，没有需要重练的题");
+      return;
+    }
+    const [bank, questions] = await Promise.all([DB.getBank(paper.bankId), DB.getQuestions(paper.bankId)]);
+    const byId = new Map(questions.map((question) => [question.id, question]));
+    const list = wrongIds.map((id) => byId.get(id)).filter(Boolean);
+    if (!list.length) {
+      toast("这些题已经被删除了");
+      return;
+    }
+    startPractice(list, {
+      bankId: paper.bankId,
+      title: `${bank ? bank.title : "题库"} · 第 ${pad3(paper.no)} 套`,
+      mode: "wrong",
+      modeLabel: "本卷错题重练",
+      returnHash: "#/paper/" + encodeURIComponent(paper.id),
+    });
   }
 
   function sheetQuestionRow(question, index) {
@@ -8992,15 +9143,31 @@ D. 可触发性
       )
       .join("");
 
+    const attempts = Array.isArray(paper.attempts) ? paper.attempts : [];
+    const lastTry = attempts.length ? attempts[attempts.length - 1] : null;
+    const bestTry = attempts.length ? Math.max(...attempts.map((item) => item.accuracy || 0)) : 0;
+
     view.innerHTML = `
       <section class="page paper-page">
         <div class="paper-toolbar no-print">
           <a class="back-link" href="#/papers/${esc(encodeURIComponent(bank.id))}">${icon("arrow-left")} 返回卷子列表</a>
           <div class="paper-toolbar-actions">
             <button class="btn btn-ghost" type="button" data-action="delete-paper" data-id="${esc(paper.id)}">${icon("trash")} 删除此卷</button>
-            <button class="btn btn-primary" type="button" data-action="print-paper">${icon("file")} 打印 / 存 PDF</button>
+            <button class="btn btn-ghost" type="button" data-action="print-paper">${icon("file")} 打印 / 存 PDF</button>
+            <button class="btn btn-primary" type="button" data-action="practice-paper" data-id="${esc(paper.id)}">${icon("play")} 开始刷题</button>
           </div>
         </div>
+        ${
+          lastTry
+            ? `<div class="attempt-strip no-print">
+                <div class="attempt-main">上次作答 <b>${lastTry.correct} / ${lastTry.total}</b> · 正确率 <b>${lastTry.accuracy}%</b> <span>${relative(lastTry.at)}</span></div>
+                <div class="attempt-side">
+                  <span>共刷 ${attempts.length} 次 · 最好 ${bestTry}%</span>
+                  ${lastTry.wrongIds && lastTry.wrongIds.length ? `<button class="btn btn-soft btn-sm" type="button" data-action="retry-paper-wrong" data-id="${esc(paper.id)}">${icon("refresh")} 重练本卷错题 ${lastTry.wrongIds.length} 道</button>` : ""}
+                </div>
+              </div>`
+            : ""
+        }
         ${missing ? `<div class="warning-list no-print" style="margin-bottom:14px"><span>题库中有 ${missing} 道题在组卷后被删除，本卷显示的是剩余题目。</span></div>` : ""}
         <article class="paper-sheet">
           <header class="sheet-head">
@@ -9490,6 +9657,14 @@ D. 可触发性
         break;
       case "open-paper":
         if (id) location.hash = "#/paper/" + encodeURIComponent(id);
+        break;
+      case "practice-paper":
+        event.stopPropagation();
+        startPaperPractice(id);
+        break;
+      case "retry-paper-wrong":
+        event.stopPropagation();
+        retryPaperWrong(id);
         break;
       case "delete-paper":
         event.stopPropagation();
