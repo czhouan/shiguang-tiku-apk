@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
 }
 
+// 固定 release 签名：密钥库不进仓库，由环境变量注入（CI 走 GitHub Secrets）。
+// 没有配置环境变量时回退到调试签名，保证任何人 clone 下来都能直接出包，
+// 但那种包每台机器签名都不同，不能覆盖安装（详见 README）。
+def keystorePath = System.getenv("KEYSTORE_PATH")
+def keystoreFile = keystorePath ? file(keystorePath) : null
+def hasReleaseKey = keystoreFile != null && keystoreFile.exists()
+
 android {
     namespace 'io.github.czhouan.shiguangtiku'
     compileSdk 34
@@ -15,11 +22,23 @@ android {
         versionName '1.4.2'
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile keystoreFile
+                storeType "PKCS12"
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS") ?: "shiguang"
+                keyPassword System.getenv("KEY_PASSWORD") ?: System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
-            // 调试签名打包，便于直接侧载安装；后续可换正式签名
-            signingConfig signingConfigs.debug
+            // 配了固定密钥就用它，否则退回调试签名
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
         }
     }
 

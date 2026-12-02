@@ -8,7 +8,7 @@
 
 ## 下载与安装
 
-1. 打开右侧 **Releases**，下载最新一版的 `shiguang-tiku-vX.Y.Z-debug.apk`。
+1. 打开右侧 **Releases**，下载最新一版的 `shiguang-tiku-vX.Y.Z.apk`（v1.4.2 起固定签名；更早的版本文件名带 `-debug`）。
 2. 手机上允许「安装未知来源应用」。
 3. 安装后桌面图标是绿底白书 + 金星。
 
@@ -47,66 +47,37 @@ v1.3.0 及更早的包名是 `com.shiguang.tiku`，v1.4.0 起规范成 `io.githu
 旧版导出备份 JSON  →  卸载旧版  →  安装新版  →  导入备份 JSON
 ```
 
-## 一劳永逸：换成固定签名
+## 固定签名（已配置）
 
-只要以后所有版本都用**同一把 release 钥匙**签名，就能永久覆盖安装、不再丢数据。步骤（只需做一次）：
+仓库里的固定签名机制已经搭好：`app/build.gradle` 从环境变量读取密钥，工作流把 Secrets 里的密钥库还原成文件后再构建。**只差在仓库里填两个 Secrets。**
 
-**① 生成密钥库并备份（最重要）**
+当前 release 证书：`CN=ShiGuang TiKu`，RSA 2048，SHA-256 `3F:19:A8:FF:7B:AE:2B:54:72:5C:2A:3B:67:1C:ED:E3:06:90:58:59:53:16:AD:53:DD:FA:2E:96:22:95:FC:C2`，有效期至 2054-04-19。
 
-```bash
-keytool -genkeypair -v -keystore shiguang-release.jks \
-  -alias shiguang -keyalg RSA -keysize 2048 -validity 10000 \
-  -dname "CN=ShiGuang TiKu, O=czhouan, C=CN"
-```
-
-这个 `.jks` 文件和密码**务必离线备份两处以上**。丢了就再也无法给已安装的用户发更新，只能让所有人卸载重装。
-
-**② 存进仓库 Secrets**
-
-把 keystore 转成 base64 后，在 GitHub 仓库 Settings → Secrets and variables → Actions 添加：
+在仓库 Settings → Secrets and variables → Actions 里添加：
 
 | Secret | 内容 |
 |---|---|
-| `KEYSTORE_BASE64` | `base64 -w0 shiguang-release.jks` 的输出 |
-| `KEYSTORE_PASSWORD` | 密钥库密码 |
-| `KEY_ALIAS` | `shiguang` |
-| `KEY_PASSWORD` | 密钥密码 |
+| `KEYSTORE_BASE64` | 项目 `keys/keystore.b64` 的全部内容（单行，约 3.6 KB） |
+| `KEYSTORE_PASSWORD` | `keys/密钥信息-勿上传.txt` 里记录的密码 |
 
-**③ 改 `app/build.gradle` 与工作流**
+`KEY_ALIAS`（默认 `shiguang`）和 `KEY_PASSWORD`（默认复用 `KEYSTORE_PASSWORD`）可以不填。
 
-```gradle
-android {
-    signingConfigs {
-        release {
-            storeFile file(System.getenv("KEYSTORE_PATH") ?: "shiguang-release.jks")
-            storePassword System.getenv("KEYSTORE_PASSWORD")
-            keyAlias System.getenv("KEY_ALIAS")
-            keyPassword System.getenv("KEY_PASSWORD")
-        }
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-            signingConfig signingConfigs.release   // 不再用 debug 签名
-        }
-    }
-}
+配置之后的行为：
+
+- **有 Secrets** → 跑 `assembleRelease`，产物为 `shiguang-tiku-vX.Y.Z.apk`，固定证书签名。CI 会打印证书指纹，每次构建都应该是同一个。
+- **没 Secrets**（例如别人 fork 了仓库）→ 自动回退 `assembleDebug`，产物带 `-debug` 后缀，只能自己试装，不能覆盖安装。
+
+本地想复现同一签名：
+
+```bash
+export KEYSTORE_PATH=/path/to/shiguang-release.p12
+export KEYSTORE_PASSWORD='...'
+gradle assembleRelease
 ```
 
-工作流里先把 keystore 落盘再构建：
-
-```yaml
-- name: Decode keystore
-  run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > shiguang-release.jks
-- name: Build release APK
-  env:
-    KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-    KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-    KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-  run: gradle assembleRelease --no-daemon
-```
-
-> 注意：切换签名的那一次仍然需要卸载重装（旧包是调试签名，新包是 release 签名）。从那次之后，所有后续版本就都能直接覆盖了。
+> **备份**：`keys/shiguang-release.p12` 与密码务必离线存两处以上。密钥库丢失后，已安装用户就再也收不到可覆盖安装的更新。
+>
+> **切换的那一次仍要重装**：v1.4.1 及更早都是调试签名，第一次装固定签名的 v1.4.2 必须先导出备份 → 卸载旧版 → 装新版 → 导入备份。从 v1.4.2 开始，之后每个版本都能直接覆盖。
 
 ## 版本历史
 
@@ -118,7 +89,7 @@ android {
 | 1.3.0 | 4 | 卷子可直接刷题、成绩回写、重练本卷错题 | 否（调试签名） |
 | 1.4.0 | 5 | 包名规范为 `io.github.czhouan.shiguangtiku`，自适应图标 | **否（包名变了）** |
 | 1.4.1 | 6 | 整卷刷题时侧栏错题徽标实时更新 | **否（签名变了）** |
-| 1.4.2 | 7 | 修复组卷页侧栏计数显示 0；新增「组卷→错题集」8 项链路自检 | 否（签名变了） |
+| 1.4.2 | 7 | 修复组卷页侧栏计数显示 0；新增「组卷→错题集」8 项链路自检；改用固定 release 签名 | 否（首次换签名，需重装一次） |
 
 > 严格来说，1.0.0 之后每一个 Release 都是不同的调试签名，都不能互相覆盖。表格里标「否」是强调：连相邻版本也不行。
 
@@ -132,7 +103,7 @@ gradle assembleDebug        # 产物：app/build/outputs/apk/debug/app-debug.apk
 
 **CI**
 
-- push 到任意分支：跑构建，APK 作为 artifact 上传（不发布 Release）。
+- push 到任意分支：跑构建，APK 作为 artifact 上传（不发布 Release）。配了 Secrets 时走 `assembleRelease`。
 - push `v*` tag：构建并自动 `gh release create`，APK 挂到 Release 上。
 - 打了 tag 的提交不会再跑分支构建（`check` job 会识别并跳过）。
 
