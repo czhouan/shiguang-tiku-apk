@@ -5032,7 +5032,7 @@ kbd {
         <button class="theme-toggle" type="button" data-action="toggle-theme">
           <span class="theme-toggle-track"><i></i></span><span class="theme-label">深色模式</span><svg class="icon theme-icon"><use href="#i-sun"></use></svg>
         </button>
-        <span class="version">拾光题库 v1.4.1 · 离线可用</span>
+        <span class="version">拾光题库 v1.4.2 · 离线可用</span>
       </div>
     </aside>
 
@@ -8909,10 +8909,14 @@ D. 可触发性
   }
 
   async function loadPapers(bankId) {
-    const [bank, questions, papers] = await Promise.all([
+    // 同时刷新全量题目与题库列表：组卷页的侧栏徽标（题库数 / 错题数 / 收藏数）
+    // 依赖 state.allQuestions / state.banks，缺了这两个缓存，冷启动直接进组卷页会显示 0。
+    const [bank, questions, papers, allQuestions, banks] = await Promise.all([
       DB.getBank(bankId),
       DB.getQuestions(bankId),
       DB.getPapers(bankId),
+      DB.getAllQuestions(),
+      DB.getAllBanks(),
     ]);
     if (!bank) {
       toast("这个题库已经不存在了", "error");
@@ -8921,6 +8925,9 @@ D. 可触发性
     }
     state.papersPage = { bank, questions, papers, config: paperConfig(bank) };
     state.currentBank = bank;
+    state.allQuestions = allQuestions;
+    state.banks = banks;
+    state.currentQuestions = [];
     state.reviewKind = null;
     document.title = "智能组卷 · " + (bank.title || "题库") + " · 拾光题库";
     renderPapersView();
