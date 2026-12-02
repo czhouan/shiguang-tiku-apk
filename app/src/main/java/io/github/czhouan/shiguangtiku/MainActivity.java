@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new NativeBridge(), "ShiGuangNative");
 
-        Toast.makeText(this, "拾光题库 v1.4.0", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "拾光题库 v1.4.1", Toast.LENGTH_SHORT).show();
         webView.loadUrl(PAGE_URL);
     }
 

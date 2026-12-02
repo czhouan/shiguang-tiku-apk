@@ -5032,7 +5032,7 @@ kbd {
         <button class="theme-toggle" type="button" data-action="toggle-theme">
           <span class="theme-toggle-track"><i></i></span><span class="theme-label">深色模式</span><svg class="icon theme-icon"><use href="#i-sun"></use></svg>
         </button>
-        <span class="version">拾光题库 v1.4 · 离线可用</span>
+        <span class="version">拾光题库 v1.4.1 · 离线可用</span>
       </div>
     </aside>
 
@@ -9047,11 +9047,17 @@ D. 可触发性
       location.hash = "#/";
       return;
     }
-    const [bank, questions] = await Promise.all([DB.getBank(paper.bankId), DB.getQuestions(paper.bankId)]);
+    // 同步刷新全量题目缓存：整卷刷题答错后，侧栏错题本徽标要能实时反映
+    const [bank, questions, allQuestions] = await Promise.all([
+      DB.getBank(paper.bankId),
+      DB.getQuestions(paper.bankId),
+      DB.getAllQuestions(),
+    ]);
     const byId = new Map(questions.map((question) => [question.id, question]));
     const items = paper.questionIds.map((id) => byId.get(id)).filter(Boolean);
     const missing = paper.questionIds.length - items.length;
     state.paperDetail = { paper, bank, items, missing };
+    state.allQuestions = allQuestions;
     document.title = `第 ${pad3(paper.no)} 套 · ${bank.title || "题库"} · 拾光题库`;
     renderPaperDetail();
     updateChrome();
